@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athletics | Kiki and Lele University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h2>🏆 National Champions!</h2>
+        <p>Congratulations to our <strong>Among Us E-sports Team</strong> for winning Nationals! So proud of you guys!🥳</p>
+        <button id="close-modal" class="close-btn">Awesome!</button>
+    </div>
+</div>
+
+    <header>
+        <div class="header-content">
+            <a href="home.html" class="home-btn">← Back to Home</a>
+            <h1>Athletics</h1>
+        </div>
+    </header>
+    <nav class="navbar">
+  <div class="logo">Kiki and Lele University</div>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="athletics.html">Athletics</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="Apply.html">Apply</a></li>
+    <li><a href="merch.html">Merch</a></li>
+    <li><a href="studentLife.html">Student Life</a></li>
+    <li><a href="faculty.html">Faculty</a></li>
+  </ul>
+</nav>
+
+    <main>
+        <section class="content-container">
+            <div class="text-side">
+                <h3>Overview</h3>
+                <p>
+                    Athletics at Kiki and Lele University are all about school spirit, teamwork, and pushing yourself to grow both on and off the field. With a wide range of varsity, club, and intramural sports, every student has the chance to get involved, whether you’re a competitive athlete or just playing for fun.
+                </p>
+                <p>
+                    Game days bring the entire campus together, filling the stands with energy, pride, and community spirit. From practices and training to championships and friendly rivalries, our athletes represent dedication, resilience, and teamwork.
+                </p>
+            </div>
+            <div class="image-side">
+                <img src="A932BC47-50ED-4705-9FD8-EE4CAF73AC9E.PNG" alt="Student athletes practicing on campus field">
+            </div>
+        </section>
+
+        <section class="content-container">
+            <div class="text-side">
+                <h3>What We Offer</h3>
+                <p>
+                    Athletics at Kiki & Lele University offer something for every kind of student athlete, from highly competitive varsity programs to fun, casual intramural games. 
+                </p>
+                
+                <h4>Sports Offered:</h4>
+                <ul class="sports-list">
+                    <li>Basketball (Men’s & Women’s)</li>
+                    <li>Soccer (Men’s & Women’s)</li>
+                    <li>Football (Men’s & Women’s)</li>
+                    <li>Volleyball (Women’s)</li>
+                    <li>Baseball</li>
+                    <li>Softball</li>
+                    <li>Track & Field</li>
+                    <li>Cross Country</li>
+                    <li>Tennis</li>
+                    <li>Swimming & Diving</li>
+                    <li>E-Sports</li>
+                    <li>Fishing</li>
+                    <li>Rugby (Club)</li>
+                    <li>Lacrosse (Club)</li>
+                    <li>Ultimate Frisbee (Club)</li>
+                    <li>Ice Hockey (Club)</li>
+                    <li>Dance Team (Club)</li>
+                    <li>Flag Football (Intramural)</li>
+                    <li>Kickball (Intramural)</li>
+                    <li>3v3 Basketball (Intramural)</li>
+                    <li>Futsal (Intramural)</li>
+                    <li>Dodgeball (Intramural)</li>
+                    <li>Pick-up Volleyball (Intramural)</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="fish.png" alt="University sports club gathering">
+            </div>
+        </section>
+
+        <section class="content-container">
+            <div class="text-side">
+                <h3>NCAA Division I</h3>
+                <p>
+                   Kiki & Lele University competes at the NCAA Division I level, representing the highest standard of collegiate athletics. Our student-athletes train and compete with intensity, discipline, and pride while facing top programs from across the country.
+                </p>
+            </div>
+            <div class="image-side">
+                <img src="among us.png" alt="Athletes in a championship game">
+            </div>
+        </section>
+    </main>
+
+<script>
+    const modal = document.getElementById('welcome-modal');
+    const closeBtn = document.getElementById('close-modal');
+
+    closeBtn.onclick = function() {
+        modal.style.display = 'none';
+    }
+
+    // Optional: Close if they click outside the box
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+ </main> <footer class="simple-footer">
+        <p>&copy; 2026 Kiki and Lele University | Made by Mike and Elle | Not a real university</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLU Store | School Merch</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        #cart-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f9a3f2;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        
+        .cart-overlay {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5); 
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-modal {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .remove-btn {
+            background: #f9a3f2;
+            color: white;
+            border: none;
+            padding: 2px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .checkout-btn {
+            background: #7d9cdd;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <a href="home.html" class="home-btn">← Back to Home</a>
+            <h1>Official Merch</h1>
+            <p>Rep Kiki and Lele University in style.</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="logo">Kiki and Lele University</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="athletics.html">Athletics</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="Apply.html">Apply</a></li>
+            <li><a href="merch.html">Merch</a></li>
+            <li><a href="studentLife.html">Student Life</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h3 class="section-title">Popular Items</h3>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="college hoodie.png" alt="School Hoodie">
+                <div class="card-info">
+                    <h4>Classic Hoodie</h4>
+                    <p class="price">$45.00</p>
+                    <button class="add-to-cart" data-name="Classic Hoodie" data-price="45.00">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="jersye.jpeg" alt="School Jersey">
+                <div class="card-info">
+                    <h4>Varsity Jersey</h4>
+                    <p class="price">$25.00</p>
+                    <button class="add-to-cart" data-name="Varsity Jersey" data-price="25.00">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="jacket.png" alt="Jacket">
+                <div class="card-info">
+                    <h4>Jacket</h4>
+                    <p class="price">$15.00</p>
+                    <button class="add-to-cart" data-name="Jacket" data-price="15.00">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="dress.jpeg" alt="School Dress">
+                <div class="card-info">
+                    <h4>KLU Dress</h4>
+                    <p class="price">$35.00</p>
+                    <button class="add-to-cart" data-name="KLU Dress" data-price="35.00">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="stuffed animals.jpeg" alt="Stuffed Animal">
+                <div class="card-info">
+                    <h4>Mascot Plush</h4>
+                    <p class="price">$20.00</p>
+                    <button class="add-to-cart" data-name="Mascot Plush" data-price="20.00">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="pantsssss.png" alt="School Pants">
+                <div class="card-info">
+                    <h4>Sweat Pants</h4>
+                    <p class="price">$30.00</p>
+                    <button class="add-to-cart" data-name="Sweat Pants" data-price="30.00">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="shirt.jpeg" alt="KLU Shirt">
+                <div class="card-info">
+                    <h4>KLU Shirt</h4>
+                    <p class="price">$50.00</p>
+                    <button class="add-to-cart" data-name="KLU Shirt" data-price="50.00">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button id="cart-toggle-btn" onclick="toggleCart()">🛒 Cart (0)</button>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-modal">
+            <button class="close-cart" onclick="toggleCart()">×</button>
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <p>Cart is empty!</p>
+            </div>
+            <hr>
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <button class="checkout-btn" onclick="goToSorryPage()">Checkout</button>
+        </div>
+    </div>
+
+    <footer class="simple-footer">
+        <p>&copy; 2026 Kiki and Lele University | Made by Mike and Elle | Not a real university</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        // Add to Cart Logic
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                cart.push({ name, price, id: Date.now() });
+                updateCartUI();
+            });
+        });
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalDisplay = document.getElementById('cart-total');
+            const btnDisplay = document.getElementById('cart-toggle-btn');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <span>${item.name} ($${item.price.toFixed(2)})</span>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                `;
+                container.appendChild(div);
+                total += item.price;
+            });
+
+            if (cart.length === 0) container.innerHTML = '<p>Cart is empty!</p>';
+            
+            totalDisplay.innerText = total.toFixed(2);
+            btnDisplay.innerText = `🛒 Cart (${cart.length})`;
+        }
+
+        // Toggle the popup
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            overlay.style.display = (overlay.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function goToSorryPage() {
+            if (cart.length === 0) {
+                alert("Nothing in the cart!");
+            } else {
+                window.location.href = 'sorry.html';
+            }
+        }
+    </script>
+</body>
+</html>
